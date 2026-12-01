@@ -1,3 +1,5 @@
+import { PERSONA_CERTS as PERSONA_CERTS_BY_TEAM } from "./teams";
+
 export type CertId = "pathfinder" | "navigator" | "grandmaster" | "toolscert";
 
 export type ProductSummary = {
@@ -39,16 +41,7 @@ export const CMETA: Record<
   },
 };
 
-export const PERSONA_CERTS: Record<string, CertId[]> = {
-  TAC: ["pathfinder", "navigator", "grandmaster", "toolscert"],
-  "Change Management": ["pathfinder", "navigator", "toolscert"],
-  "Client Director": ["pathfinder", "navigator", "toolscert"],
-  CEM: ["pathfinder", "toolscert"],
-  CAC: ["pathfinder", "toolscert"],
-  IM: ["pathfinder", "toolscert"],
-  Management: ["pathfinder", "toolscert"],
-  default: ["pathfinder", "navigator", "grandmaster", "toolscert"],
-};
+export const PERSONA_CERTS = PERSONA_CERTS_BY_TEAM as Record<string, CertId[]>;
 
 // Module counts mirror current curriculum size from legacy page.
 export const PRODUCTS: ProductSummary[] = [

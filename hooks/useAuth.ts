@@ -1,5 +1,6 @@
 "use client";
 
+import { DEFAULT_TEAM } from "@/lib/teams";
 import { useEffect, useState } from "react";
 import { authProvider } from "@/lib/auth-provider";
 import type { User } from "@/lib/auth";
@@ -70,7 +71,7 @@ function toUser(email: string, profile?: UserProfile & { uid: string }, base?: U
     email: profile?.email ?? base?.email ?? email,
     password: "",
     role: profile?.role ?? base?.role ?? "learner",
-    team: profile?.team ?? base?.team ?? "TAC",
+    team: profile?.team ?? base?.team ?? DEFAULT_TEAM,
     av: initials,
     level: computedLevel || (typeof profile?.level === "number" ? profile.level : base?.level ?? 0),
     allowedLevel: typeof profile?.allowedLevel === "number" ? profile.allowedLevel : base?.allowedLevel ?? 0,

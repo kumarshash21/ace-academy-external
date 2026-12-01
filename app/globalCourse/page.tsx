@@ -117,7 +117,7 @@ export default function GlobalCoursePage() {
                   {isOpen && (
                     <div className="ace-card-body">
                       <p className="ace-description">
-                        Class recordings and resource pathways dedicated to {item.team} internal operations.
+                        Class recordings and resource pathways dedicated to {item.team} operations.
                       </p>
                       
                       <div className="ace-body-actions-row">

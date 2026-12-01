@@ -1417,6 +1417,7 @@ input,textarea,select{font-family:'Plus Jakarta Sans',sans-serif}
         
         <select class="rank-team-select" id="rankTeamSelect" onchange="setRankTeam(this.value)">
           <option value="Dematic Learner" selected>Dematic Learner</option>
+          <option value="GO Learner">GO Learner</option>
         </select>
 
         <div class="rank-cert-tabs" id="rankTeamProdTabs">
@@ -1581,17 +1582,11 @@ const CMETA={
 
 // Persona → maximum cert levels allowed per product track
 // Tools track always shows toolscert for TAC; others see nothing for tools
+// Single source of truth for teams/personas (keep in sync with lib/teams.ts)
+const LEARNER_TEAMS=['Dematic Learner','GO Learner'];
+const DEFAULT_TEAM=LEARNER_TEAMS[0];
 const PERSONA_CERTS={
-  'TAC':               ['pathfinder','navigator','grandmaster','toolscert'],
-  'Change Management': ['pathfinder','navigator','toolscert'],
-  'Client Director':   ['pathfinder','navigator','toolscert'],
-  'CEM':               ['pathfinder','toolscert'],
-  'CAC':               ['pathfinder','toolscert'],
-  'IM':                ['pathfinder','toolscert'],
-  'Management':        ['pathfinder','toolscert'],
-  'Project Manager':   ['pathfinder','toolscert'],
-  'Solution Integration': ['pathfinder','navigator','grandmaster','toolscert'],
-  'default':           ['pathfinder','navigator','grandmaster','toolscert'],
+  'default': ['pathfinder','navigator','grandmaster','toolscert'],
 };
 
 // XP awarded per completed module, keyed by the normalized cert-level name
@@ -2346,10 +2341,10 @@ function mkFallbackUserForFirebase(fbUser){
     email:email,
     password:'',
     role:'learner',
-    team:'TAC',
+    team:DEFAULT_TEAM,
     av,
     level:1,
-    allowedLevel:getAllowedLevelNumber('TAC'),
+    allowedLevel:getAllowedLevelNumber(DEFAULT_TEAM),
     certifications: [],
     allowedLevelSource:'local'
   };
@@ -2981,7 +2976,7 @@ async function rSyllabus(){
   let prod;
   const apiSyllabus = await fetchSyllabusFromAPI(sylProd);
   if(apiSyllabus){
-    const filtered = filterSyllabusByTeam(apiSyllabus, CU?.team || 'TAC');
+    const filtered = filterSyllabusByTeam(apiSyllabus, CU?.team || DEFAULT_TEAM);
     prod = convertAPIToProductFormat(filtered);
   } else {
     prod = PRODUCTS.find(p => p.id === sylProd);
@@ -3560,7 +3555,7 @@ function openUserModal(idx){
   const prev=document.getElementById('userForm');
   if(prev) prev.remove();
 
-  const teams=['TAC','Change Management','Client Director','CEM','CAC','IM','Management'];
+  const teams=LEARNER_TEAMS;
   const teamOpts=teams.map(t=>`<option value="${t}"${u&&u.team===t?' selected':''}>${t}</option>`).join('');
 
   const form=document.createElement('div');

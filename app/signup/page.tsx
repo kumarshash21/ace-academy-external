@@ -1,5 +1,6 @@
 "use client";
 
+import { LEARNER_TEAM_OPTIONS } from "@/lib/teams";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
@@ -8,7 +9,7 @@ import { authProvider } from "@/lib/auth-provider";
 import { greyOrangeEmailErrorMessage, isGreyOrangeEmail, normalizeEmail } from "@/lib/email-validation";
 import PasswordField from "@/components/auth/PasswordField";
 import { apiUrl } from "@/lib/api";
-const TEAM_OPTIONS = ['Dematic Learner'];
+const TEAM_OPTIONS = LEARNER_TEAM_OPTIONS;
 
 export default function SignupPage() {
   const router = useRouter();

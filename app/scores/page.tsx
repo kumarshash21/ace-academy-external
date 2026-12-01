@@ -1,5 +1,6 @@
 "use client";
 
+import { LEARNER_TEAM_OPTIONS } from "@/lib/teams";
 import AppShell from '@/components/AppShell';
 import { apiUrl } from '@/lib/api';
 import React, { useEffect, useMemo, useState } from "react";
@@ -41,7 +42,7 @@ export default function AllScores() {
 
   const allRows: ScoreRow[] = useMemo(() => deriveScoreRows(users), [users]);
 
-  const teams = ['TAC', 'Change Management', 'Client Director', 'CEM', 'CAC', 'IM', 'Project Manager', 'Solution Integration'];
+  const teams = LEARNER_TEAM_OPTIONS;
 
   const rows: ScoreRow[] = useMemo(() => {
     const query = search.trim().toLowerCase();

@@ -1,16 +1,7 @@
+import { PERSONA_CERTS } from "@/lib/teams";
 import { NextRequest, NextResponse } from "next/server";
 import { dataRequest } from "@/lib/data-client";
 
-const PERSONA_CERTS: Record<string, string[]> = {
-  TAC: ["pathfinder", "navigator", "grandmaster", "toolscert"],
-  "Change Management": ["pathfinder", "navigator", "toolscert"],
-  "Client Director": ["pathfinder", "navigator", "toolscert"],
-  CEM: ["pathfinder", "toolscert"],
-  CAC: ["pathfinder", "toolscert"],
-  IM: ["pathfinder", "toolscert"],
-  Management: ["pathfinder", "toolscert"],
-  default: ["pathfinder", "navigator", "grandmaster", "toolscert"],
-};
 
 function getAllowedLevelCount(team: string) {
   const allowed = PERSONA_CERTS[team] || PERSONA_CERTS.default;

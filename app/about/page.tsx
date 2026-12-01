@@ -12,7 +12,7 @@ const PILLARS = [
     ),
     tint: "#3197f5",
     title: "What is ACE Academy?",
-    text: "ACE Academy is GreyOrange's internal learning platform for structured syllabuses, assessments, functional training, and certifications into a single place — so every learner has a clear, guided path from onboarding to mastery.",
+    text: "ACE Academy is a learning platform delivered by GreyOrange to Dematic, bringing structured syllabuses, assessments, functional training, and certifications together in a single place — so every learner has a clear, guided path from onboarding to mastery.",
   },
   {
     icon: (
@@ -24,7 +24,7 @@ const PILLARS = [
     ),
     tint: "#56d364",
     title: "Our Aim",
-    text: "We want to raise the bar for automation and robotics expertise across GreyOrange by making high-quality training accessible, measurable, and consistent for every team — so engineers, field teams, and partners can certify their skills with confidence and keep growing as our systems evolve.",
+    text: "We want to raise the bar for automation and robotics expertise across Dematic by making high-quality training accessible, measurable, and consistent for every team — so engineers, field teams, and partners can certify their skills with confidence and keep growing as the systems evolve.",
   },
   {
     icon: (
@@ -37,7 +37,7 @@ const PILLARS = [
     ),
     tint: "#d29922",
     title: "Team Behind It",
-    text: "ACE Academy is built and maintained by a small, dedicated team at Automation, Support Team at GreyOrange passionate about learning and enablement — combining product knowledge, instructional design, and engineering to keep the platform useful and up to date for everyone in the organization.",
+    text: "ACE Academy is built and maintained by a dedicated Automation and Support team at GreyOrange, passionate about learning and enablement — combining product knowledge, instructional design, and engineering to keep the platform useful and up to date for every Dematic learner.",
   },
 ];
 
@@ -50,8 +50,8 @@ export default function About() {
           <span className="ace-hero-badge">✦ Accelerated Capability Engine</span>
           <h1 className="ace-hero-title">About ACE Academy</h1>
           <p className="ace-hero-subtitle">
-            The home for structured, hands-on learning at GreyOrange — built to turn
-            curiosity into certified expertise.
+            The home for structured, hands-on learning for Dematic, delivered by GreyOrange —
+            built to turn curiosity into certified expertise.
           </p>
         </div>
 

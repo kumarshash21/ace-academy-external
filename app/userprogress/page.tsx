@@ -1,5 +1,6 @@
 "use client";
 
+import { LEARNER_TEAM_OPTIONS } from "@/lib/teams";
 import AppShell from "@/components/AppShell";
 import { apiUrl } from "@/lib/api";
 import { formatPersonalBestScore, getCertificationsEarnedCount } from "@/lib/certifications";
@@ -70,7 +71,7 @@ export default function UserProgressPage() {
     };
   }, []);
 
-  const teams = ["TAC", "Change Management", "Client Director", "CEM", "CAC", "IM", "Project Manager","Solution Integration"];
+  const teams = LEARNER_TEAM_OPTIONS;
 
   const handleExportCsv = () => {
     const csv = userProgressRowsToCsv(rows);

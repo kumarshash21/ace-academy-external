@@ -1,5 +1,6 @@
 'use client';
 
+import { USER_TEAM_OPTIONS, LEARNER_TEAM_OPTIONS } from "@/lib/teams";
 import AppShell from '@/components/AppShell';
 import React, { useState, useEffect } from 'react';
 import { getCertificationsEarnedCount } from '@/lib/certifications';
@@ -7,8 +8,8 @@ import { apiUrl } from '@/lib/api';
 import { normalizeResourceUrl } from '@/lib/url';
 
 // Team options available when creating/editing a user (mirrors signup).
-const TEAM_OPTIONS = ['Admin', 'Dematic Learner'];
-const FT_TEAM_OPTIONS = ['Dematic Learner'];
+const TEAM_OPTIONS = USER_TEAM_OPTIONS;
+const FT_TEAM_OPTIONS = LEARNER_TEAM_OPTIONS;
 
 // --- CONFIGURATION DEFINITIONS ---
 const PRODUCTS = [
@@ -1918,9 +1919,9 @@ export default function ManageProgram() {
                 {/* Summary Stats */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '24px' }}>
                   {[
-                    { label: 'Total users', value: users.length, color: 'var(--purple-l)' },
-                    { label: 'Admins', value: users.filter(u => u.role === 'admin').length, color: '#fb923c' },
-                    { label: 'Learners', value: users.filter(u => u.role === 'learner').length, color: '#38bdf8' },
+                    { label: 'Total users', value: filteredUsers.length, color: 'var(--purple-l)' },
+                    { label: 'Admins', value: filteredUsers.filter(u => u.role === 'admin').length, color: '#fb923c' },
+                    { label: 'Learners', value: filteredUsers.filter(u => u.role === 'learner').length, color: '#38bdf8' },
                   ].map(stat => (
                     <div key={stat.label} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '8px', padding: '20px', textAlign: 'center' }}>
                       <div style={{ fontSize: '28px', fontWeight: 800, color: stat.color }}>{stat.value}</div>
