@@ -26,4 +26,5 @@ pnpm-debug.log*
 /.config
 .env
 .env.local
-.env.productionnext-env.d.ts
+.env.production
+next-env.d.ts
