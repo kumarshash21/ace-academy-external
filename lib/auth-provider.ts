@@ -32,7 +32,7 @@ export const authProvider = {
     }
   },
 
-  async signup(input: { name: string; email: string; password: string; team: string }): Promise<{ ok: true } | { ok: false; error: string }> {
+  async signup(input: { name: string; email: string; password: string; team: string; jobRole: string }): Promise<{ ok: true } | { ok: false; error: string }> {
     try {
       const res = await fetch(apiUrl("/api/postgres/signup"), {
         method: "POST",

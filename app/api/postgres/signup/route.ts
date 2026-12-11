@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createUserProfile } from "@/lib/create-user-profile";
 import { DataClientError, dataRequest } from "@/lib/data-client";
+import { isJobRole } from "@/lib/job-roles";
 import { isGreyOrangeEmail, normalizeEmail } from "@/lib/email-validation";
 
 type SignupBody = {
@@ -8,10 +9,11 @@ type SignupBody = {
   email?: string;
   password?: string;
   team?: string;
+  jobRole?: string;
 };
 
 /**
- * POST /api/postgres/signup  { name, email, password, team }
+ * POST /api/postgres/signup  { name, email, password, team, jobRole }
  *
  * Public self-signup: creates a learner profile, then stores the hashed
  * credential via the backend. Role and allowed level are decided server-side
@@ -28,6 +30,11 @@ export async function POST(request: Request) {
     if (!name || !email || !password || !team) {
       return NextResponse.json({ error: "name, email, password, and team are required." }, { status: 400 });
     }
+
+    if (!isJobRole(body.jobRole)) {
+      return NextResponse.json({ error: "Please select your role." }, { status: 400 });
+    }
+    const jobRole = body.jobRole;
 
     if (!isGreyOrangeEmail(email)) {
       return NextResponse.json(
@@ -53,7 +60,7 @@ export async function POST(request: Request) {
     const uid = crypto.randomUUID();
 
     try {
-      await createUserProfile({ uid, name, email, team, role: "learner", allowedLevel, allowedLevelSource: "team" });
+      await createUserProfile({ uid, name, email, team, role: "learner", jobRole, allowedLevel, allowedLevelSource: "team" });
     } catch (err) {
       if (err instanceof DataClientError && err.status === 409) {
         return NextResponse.json({ error: "An account with this email already exists." }, { status: 409 });

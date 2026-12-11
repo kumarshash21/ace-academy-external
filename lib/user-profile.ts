@@ -24,6 +24,7 @@ export type UserProfile = {
   email: string;
   team: string;
   role: "admin" | "learner";
+  jobRole?: string | null;
   level?: number;
   allowedLevel?: number;
   allowedLevelSource?: string;

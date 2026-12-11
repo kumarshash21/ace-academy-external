@@ -2387,6 +2387,7 @@ async function hydrateUserFromFirestore(fbUser){
           : personaAllowedLevel;
       })(),
       allowedLevelSource: profile.allowedLevelSource || fallback.allowedLevelSource,
+      jobRole: profile.jobRole || null,
     };
   } catch(innerErr) {
     // Catch-all safety net: Log the error to console for debugging, but never let it crash the sign-in loop
@@ -2483,6 +2484,51 @@ async function doLogin(){
   document.getElementById('loginScreen').style.display='none';
   initApp();
   if(data.mustChangePassword) promptPasswordChange(pw);
+  ensureJobRole();
+}
+
+const JOB_ROLES=['Project Management','Hardware (I&C)','Software Integration','Software Support','Solution Architect','Enterprise Architect'];
+
+// Learners without a job role must pick one before using the app.
+async function ensureJobRole(){
+  if(!CU || CU.role!=='learner' || document.getElementById('jobRoleOverlay')) return;
+  if(CU.jobRole===undefined){ // restored from an older cached session: ask the server
+    try{
+      const r=await fetch(`/api/postgres/user/${encodeURIComponent(CU.id)}`);
+      if(r.ok){const p=await r.json(); CU.jobRole=p.jobRole||null; saveSessionUser(CU);}
+    }catch(_e){return}
+  }
+  if(CU.jobRole) return;
+  const o=document.createElement('div');
+  o.id='jobRoleOverlay';
+  o.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center';
+  o.innerHTML=`<div style="background:var(--surface,#1a1a2e);color:var(--text,#fff);padding:28px;border-radius:14px;width:min(380px,92vw)">
+    <h3 style="margin:0 0 6px">Select your role</h3>
+    <p style="margin:0 0 14px;font-size:13px;opacity:.8">Choose the role that best describes your work to continue.</p>
+    <div id="jobRoleErr" style="display:none;color:#f87171;font-size:13px;margin-bottom:10px"></div>
+    <select id="jobRoleSel" style="width:100%;margin-bottom:14px;padding:10px;border-radius:8px;box-sizing:border-box">
+      <option value="" disabled selected>Select your role</option>
+      ${JOB_ROLES.map(r=>`<option value="${r}">${r}</option>`).join('')}
+    </select>
+    <button class="btn-login" id="jobRoleBtn" type="button">Continue</button>
+  </div>`;
+  document.body.appendChild(o);
+  const err=msg=>{const e=document.getElementById('jobRoleErr');e.textContent=msg;e.style.display='block'};
+  document.getElementById('jobRoleBtn').onclick=async()=>{
+    const v=document.getElementById('jobRoleSel').value;
+    if(!v) return err('Please select your role to continue.');
+    try{
+      const res=await fetch(`${AUTH_BASE}/job-role`,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({jobRole:v})
+      });
+      const d=await res.json().catch(()=>({}));
+      if(!res.ok) return err(d.error||'Unable to save your role.');
+      CU.jobRole=v; saveSessionUser(CU);
+      o.remove();
+    }catch(_e){err('Unable to reach the server. Please try again.')}
+  };
 }
 
 // Forced on first sign-in after an admin/seeded temporary password.
@@ -2554,7 +2600,7 @@ if(restoredUser){
   // runs before RANK_STATE/RANK_TEAM_TOUCHED (declared later) are initialized,
   // throwing a TDZ ReferenceError that silently leaves the ranking lists empty.
   fetch(`${AUTH_BASE}/me`)
-    .then(r=>{if(r.status===401) doLogout(); else setTimeout(initApp,0)})
+    .then(r=>{if(r.status===401) doLogout(); else setTimeout(()=>{initApp();ensureJobRole()},0)})
     .catch(()=>{setTimeout(initApp,0)});
 }
 

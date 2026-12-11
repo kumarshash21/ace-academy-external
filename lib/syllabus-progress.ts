@@ -77,6 +77,7 @@ export function getModulesInProgramFromSyllabus(team: string, syllabusByProduct:
 export type UserProgressCsvRow = {
   name: string;
   team: string;
+  jobRole?: string | null;
   modulesCovered: number;
   modulesInProgram: number;
   certificationsEarned: number;
@@ -84,14 +85,14 @@ export type UserProgressCsvRow = {
 };
 
 export function userProgressRowsToCsv(rows: UserProgressCsvRow[]): string {
-  const header = ["Name", "Team", "Modules Covered", "Certifications Earned", "Personal Best Score"];
+  const header = ["Name", "Team", "Role", "Modules Covered", "Certifications Earned", "Personal Best Score"];
   const escape = (value: string | number) => {
     const str = String(value);
     return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
   };
 
   const lines = rows.map((row) =>
-    [row.name, row.team, `${row.modulesCovered} of ${row.modulesInProgram}`, row.certificationsEarned, row.personalBestScore]
+    [row.name, row.team, row.jobRole ?? "", `${row.modulesCovered} of ${row.modulesInProgram}`, row.certificationsEarned, row.personalBestScore]
       .map(escape)
       .join(",")
   );

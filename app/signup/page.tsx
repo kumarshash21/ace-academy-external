@@ -1,6 +1,7 @@
 "use client";
 
 import { LEARNER_TEAM_OPTIONS } from "@/lib/teams";
+import { JOB_ROLES } from "@/lib/job-roles";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
@@ -17,6 +18,7 @@ export default function SignupPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [team, setTeam] = useState(TEAM_OPTIONS[0]);
+  const [jobRole, setJobRole] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
@@ -48,11 +50,16 @@ export default function SignupPage() {
       return;
     }
 
+    if (!jobRole) {
+      setError("Please select your role.");
+      return;
+    }
+
     setIsSubmitting(true);
     
 
     try {
-      const result = await authProvider.signup({ name: name.trim(), email: normalizedEmail, password, team });
+      const result = await authProvider.signup({ name: name.trim(), email: normalizedEmail, password, team, jobRole });
       if (!result.ok) throw new Error(result.error);
 
       setSuccess("Account created successfully. You can now sign in.");
@@ -60,6 +67,7 @@ export default function SignupPage() {
       setEmail("");
       setPassword("");
       setTeam(TEAM_OPTIONS[0]);
+      setJobRole("");
       setRegistered(true);
 
       setTimeout(() => {
@@ -237,6 +245,34 @@ export default function SignupPage() {
                 {TEAM_OPTIONS.map((teamOption) => (
                   <option value={teamOption} key={teamOption}>
                     {teamOption}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="field">
+              <label htmlFor="signupJobRole">Role</label>
+              <select
+                id="signupJobRole"
+                value={jobRole}
+                onChange={(event) => setJobRole(event.target.value)}
+                required
+                style={{
+                  width: "100%",
+                  background: "#1e2536",
+                  border: "1px solid rgba(255,255,255,0.06)",
+                  borderRadius: "10px",
+                  color: jobRole ? "#e8edf5" : "#6b7588",
+                  padding: "11px 14px",
+                  fontSize: "14px",
+                }}
+              >
+                <option value="" disabled>
+                  Select your role
+                </option>
+                {JOB_ROLES.map((roleOption) => (
+                  <option value={roleOption} key={roleOption}>
+                    {roleOption}
                   </option>
                 ))}
               </select>

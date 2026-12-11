@@ -1,6 +1,7 @@
 "use client";
 
 import { LEARNER_TEAM_OPTIONS } from "@/lib/teams";
+import { JOB_ROLES } from "@/lib/job-roles";
 import AppShell from "@/components/AppShell";
 import { apiUrl } from "@/lib/api";
 import { formatPersonalBestScore, getCertificationsEarnedCount } from "@/lib/certifications";
@@ -18,6 +19,7 @@ type UserRow = {
   email: string;
   team: string;
   role: "admin" | "learner";
+  jobRole?: string | null;
   certifications: unknown;
   modulesCovered: number;
 };
@@ -30,6 +32,7 @@ export default function UserProgressPage() {
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [teamFilter, setTeamFilter] = useState("all");
+  const [roleFilter, setRoleFilter] = useState("all");
 
   useEffect(() => {
     async function loadUsers() {
@@ -89,6 +92,7 @@ export default function UserProgressPage() {
     return users
       .filter((user) => {
         if (teamFilter !== "all" && user.team !== teamFilter) return false;
+        if (roleFilter !== "all" && user.jobRole !== roleFilter) return false;
         if (!query) return true;
         return [user.name, user.email, user.team].some((field) =>
           field.toLowerCase().includes(query)
@@ -101,7 +105,7 @@ export default function UserProgressPage() {
         personalBestScore: formatPersonalBestScore(user.certifications),
       }))
       .sort((a, b) => a.name.localeCompare(b.name));
-  }, [users, search, teamFilter, syllabusByProduct]);
+  }, [users, search, teamFilter, roleFilter, syllabusByProduct]);
 
   const thStyle: React.CSSProperties = {
     textAlign: "left",
@@ -182,6 +186,28 @@ export default function UserProgressPage() {
             ))}
           </select>
 
+          <select
+            value={roleFilter}
+            onChange={(e) => setRoleFilter(e.target.value)}
+            style={{
+              padding: "10px 14px",
+              fontSize: "14px",
+              color: "var(--text1)",
+              background: "var(--surface)",
+              border: "1px solid var(--border)",
+              borderRadius: "8px",
+              outline: "none",
+              cursor: "pointer",
+            }}
+          >
+            <option value="all">All roles</option>
+            {JOB_ROLES.map((jobRole) => (
+              <option key={jobRole} value={jobRole}>
+                {jobRole}
+              </option>
+            ))}
+          </select>
+
           <button
             className="btn-add"
             onClick={handleExportCsv}
@@ -206,6 +232,7 @@ export default function UserProgressPage() {
                 <tr>
                   <th style={thStyle}>Name</th>
                   <th style={thStyle}>Team</th>
+                  <th style={thStyle}>Role</th>
                   <th style={thStyle}>Modules Covered</th>
                   <th style={thStyle}>Certifications Earned</th>
                   <th style={thStyle}>Personal Best Score</th>
@@ -214,19 +241,19 @@ export default function UserProgressPage() {
               <tbody>
                 {loading || syllabusLoading ? (
                   <tr>
-                    <td colSpan={5} style={{ textAlign: "center", padding: "32px", color: "var(--text3)" }}>
+                    <td colSpan={6} style={{ textAlign: "center", padding: "32px", color: "var(--text3)" }}>
                       Loading user progress...
                     </td>
                   </tr>
                 ) : error ? (
                   <tr>
-                    <td colSpan={5} style={{ textAlign: "center", padding: "32px", color: "#f87171" }}>
+                    <td colSpan={6} style={{ textAlign: "center", padding: "32px", color: "#f87171" }}>
                       ⚠️ {error}
                     </td>
                   </tr>
                 ) : rows.length === 0 ? (
                   <tr>
-                    <td colSpan={5} style={{ textAlign: "center", padding: "32px", color: "var(--text3)" }}>
+                    <td colSpan={6} style={{ textAlign: "center", padding: "32px", color: "var(--text3)" }}>
                       {users.length === 0 ? "No users found." : "No users match your search or filters."}
                     </td>
                   </tr>
@@ -235,6 +262,7 @@ export default function UserProgressPage() {
                     <tr key={row.uid}>
                       <td style={{ ...tdStyle, fontWeight: 600, color: "var(--text1)" }}>{row.name}</td>
                       <td style={tdStyle}>{row.team}</td>
+                      <td style={tdStyle}>{row.jobRole ?? "—"}</td>
                       <td style={tdStyle}>
                         {row.modulesCovered} of {row.modulesInProgram}
                       </td>

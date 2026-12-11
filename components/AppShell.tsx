@@ -156,6 +156,7 @@ import Link from "next/link";
 import logo from "../public/assets/img/GO_LOGO.jpg";
 import { getSessionUid, isSessionExpired } from "@/lib/session";
 import { apiUrl } from "@/lib/api";
+import RoleGate from "@/components/RoleGate";
 import type { DoneRecord } from "@/lib/progress";
 import {
   computeStreakFromDone,
@@ -322,6 +323,7 @@ export default function AppShell({ children, currentTab }: AppShellProps) {
 
   return (
     <div id="app" className="on">
+      {user && <RoleGate role={user.role} />}
       {/* ─── TOPBAR ─── */}
       <div className="topbar">
         <div className="tb-left">

@@ -9,6 +9,7 @@ type ExpandedUser = {
   email: string;
   team: string;
   role: "admin" | "learner";
+  jobRole?: string | null;
   certifications: unknown[];
   modulesCovered: number;
 };

@@ -50,12 +50,12 @@ export default function ForgotPasswordPage() {
         <div style={{ fontSize: "24px", fontWeight: 800, color: "#ffffff", marginBottom: "8px" }}>Forgot password</div>
         {submitted ? (
           <p style={{ fontSize: "14px", color: "#a7f3d0", lineHeight: 1.5, margin: "12px 0 0" }}>
-            If that email is registered, an admin has been notified. They will set a temporary password for you and let you know — you&apos;ll be asked to change it when you sign in.
+            If that email is registered, we&apos;ve sent a password reset link to it. The link expires in 30 minutes.
           </p>
         ) : (
           <>
             <p style={{ fontSize: "13px", color: "#8a95a8", marginBottom: "20px" }}>
-              Enter your email and an admin will set a temporary password for you.
+              Enter your email and we&apos;ll send you a link to set a new password.
             </p>
             {error ? <div className="login-err" style={{ display: "block", marginBottom: "16px" }}>{error}</div> : null}
             <form onSubmit={handleSubmit}>
@@ -72,7 +72,7 @@ export default function ForgotPasswordPage() {
                 />
               </div>
               <button className="btn-login" type="submit" disabled={isSubmitting} style={{ opacity: isSubmitting ? 0.7 : 1 }}>
-                {isSubmitting ? "Sending..." : "Request password reset"}
+                {isSubmitting ? "Sending..." : "Send reset link"}
               </button>
             </form>
           </>
